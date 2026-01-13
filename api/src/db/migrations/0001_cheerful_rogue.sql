@@ -1,0 +1,1 @@
+ALTER TABLE "tenant" ADD COLUMN "isActive" boolean DEFAULT true NOT NULL;
