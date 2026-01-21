@@ -1,6 +1,7 @@
 import { timestamp } from 'drizzle-orm/pg-core';
 import { boolean } from 'drizzle-orm/pg-core';
 import { pgTable, text } from 'drizzle-orm/pg-core';
+import { createSelectSchema } from 'drizzle-zod';
 import { uuidv7 } from 'uuidv7';
 
 export const tenant = pgTable('tenant', {
@@ -15,3 +16,5 @@ export const tenant = pgTable('tenant', {
 
 export type InsertTenant = typeof tenant.$inferInsert;
 export type Tenant = typeof tenant.$inferSelect;
+export const tenantSelectSchema = createSelectSchema(tenant);
+export const tenantInsertSchema = createSelectSchema(tenant);
