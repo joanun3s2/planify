@@ -12,6 +12,11 @@ import { env } from './env';
 import databasePlugin from './plugins/database.plugin';
 import repositoryPlugin from './plugins/repository.plugin';
 import { userController } from './routes/user.controller';
+import { tenantController } from './routes/tenant.controller';
+import { eventController } from './routes/event.controller';
+import { profileController } from './routes/profile.controller';
+import { serviceController } from './routes/service.controller';
+import { serviceProviderController } from './routes/serviceProvider.controller';
 import servicePlugin from './plugins/service.plugin';
 import { errorHandler } from './plugins/errorHandler.plugin';
 
@@ -51,12 +56,11 @@ app.register(servicePlugin);
 
 // Register Routes
 app.register(userController);
-
-// app.register(listWebhooks);
-// app.register(getWebhook);
-// app.register(deleteWebhook);
-// app.register(captureWebhooks);
-// app.register(generateHandler);
+app.register(tenantController);
+app.register(eventController);
+app.register(profileController);
+app.register(serviceController);
+app.register(serviceProviderController);
 
 app.listen({ port: env.PORT, host: '0.0.0.0' }).then(() => {
   console.log(`HTTP server running on http://localhost:${env.PORT}`);

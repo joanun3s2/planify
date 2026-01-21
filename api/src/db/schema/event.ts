@@ -3,6 +3,7 @@ import { baseTenantSchema } from './base/baseTenantSchema';
 import { profile } from './profile';
 import { timestamp } from 'drizzle-orm/pg-core';
 import { service } from './service';
+import { createInsertSchema, createSelectSchema } from 'drizzle-zod';
 
 export const event = pgTable('event', {
   ...baseTenantSchema,
@@ -23,3 +24,5 @@ export const event = pgTable('event', {
 
 export type InsertEvent = typeof event.$inferInsert;
 export type Event = typeof event.$inferSelect;
+export const eventSelectSchema = createSelectSchema(event);
+export const eventBodySchema = createInsertSchema(event);

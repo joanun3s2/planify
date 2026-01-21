@@ -11,7 +11,7 @@ export abstract class BaseService<TTable extends PgTableWithColumns<any>> {
     protected readonly table: TTable
   ) {}
 
-  async findById(id: string): Promise<TTable['$inferSelect'] | null> {
+  async findById(id: string): Promise<TTable['$inferSelect']> {
     const result = await this.repository.findById(id);
 
     if (!result) {
@@ -21,7 +21,7 @@ export abstract class BaseService<TTable extends PgTableWithColumns<any>> {
     return result;
   }
 
-  async findAll(): Promise<TTable['$inferSelect'][] | null> {
+  async findAll(): Promise<TTable['$inferSelect'][]> {
     const result = await this.repository.findAll();
 
     if (!result) {
@@ -33,7 +33,7 @@ export abstract class BaseService<TTable extends PgTableWithColumns<any>> {
 
   async create(
     data: typeof this.table.$inferInsert
-  ): Promise<TTable['$inferSelect'] | null> {
+  ): Promise<TTable['$inferSelect']> {
     const result = await this.repository.create(data);
 
     if (!result) {
@@ -46,7 +46,7 @@ export abstract class BaseService<TTable extends PgTableWithColumns<any>> {
   async updateById(
     id: string,
     data: typeof this.table.$inferInsert
-  ): Promise<TTable['$inferSelect'] | null> {
+  ): Promise<TTable['$inferSelect']> {
     const result = await this.repository.updateById(id, data);
 
     if (!result) {

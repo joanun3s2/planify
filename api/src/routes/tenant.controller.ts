@@ -1,6 +1,4 @@
 import { tenantInsertSchema, tenantSelectSchema } from '@/db/schema';
-import { users, userSelectSchema, userInsertSchema } from '@/db/schema/user';
-import { createInsertSchema } from 'drizzle-zod';
 import { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { z } from 'zod';
 

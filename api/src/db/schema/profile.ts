@@ -2,6 +2,7 @@ import { boolean } from 'drizzle-orm/pg-core';
 import { pgTable, text } from 'drizzle-orm/pg-core';
 import { baseTenantSchema } from './base/baseTenantSchema';
 import { users } from './user';
+import { createSelectSchema, createInsertSchema } from 'drizzle-zod';
 
 export enum profileType {
   Admin = 'admin',
@@ -27,3 +28,5 @@ export const profile = pgTable('profile', {
 
 export type InsertProfile = typeof profile.$inferInsert;
 export type Profile = typeof profile.$inferSelect;
+export const profileSelectSchema = createSelectSchema(profile);
+export const profileBodySchema = createInsertSchema(profile);
